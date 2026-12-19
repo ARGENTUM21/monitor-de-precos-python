@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "monitor-de-precos-python"
+version = "1.0.0"
+description = "Monitor de preços demo: extrai preço de HTML (meta/JSON-LD/R$), histórico em SQLite e alerta de queda — só biblioteca padrão"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = []
+
+[project.scripts]
+monitor-precos = "monitor_precos:main"
+
+[tool.setuptools]
+py-modules = ["monitor_precos"]

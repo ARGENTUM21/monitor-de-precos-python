@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>Fone de ouvido fictício — Loja de Exemplo</title>
+  <!-- Página fictícia, só para a demo offline. Preço em 3 lugares,
+       todos com o mesmo valor: meta tag, JSON-LD e texto visível. -->
+  <meta property="product:price:amount" content="1299.90">
+  <meta property="product:price:currency" content="BRL">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "name": "Fone de ouvido fictício",
+    "offers": {
+      "@type": "Offer",
+      "priceCurrency": "BRL",
+      "price": "1299.90"
+    }
+  }
+  </script>
+</head>
+<body>
+  <h1>Fone de ouvido fictício</h1>
+  <p class="preco">R$ 1.299,90</p>
+  <p>ou em até 10x sem juros no cartão.</p>
+</body>
+</html>
