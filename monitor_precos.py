@@ -28,12 +28,12 @@ import logging
 import re
 import sqlite3
 import sys
+from collections.abc import Callable, Iterable
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from decimal import ROUND_HALF_UP, Decimal, InvalidOperation
 from html.parser import HTMLParser
 from pathlib import Path
-from typing import Callable, Iterable, Optional, Union
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlparse
 from urllib.request import Request, urlopen
@@ -88,7 +88,7 @@ def _quantizar(valor: Decimal) -> Decimal:
     return valor.quantize(_CENTAVO, rounding=ROUND_HALF_UP)
 
 
-def parse_valor(texto: Union[str, int, float, Decimal]) -> Decimal:
+def parse_valor(texto: str | float | Decimal) -> Decimal:
     """Converte um preço em texto/número para ``Decimal`` com 2 casas.
 
     Aceita os formatos comuns no Brasil e em meta tags/JSON-LD:
@@ -155,7 +155,7 @@ def _normalizar_numero(bruto: str) -> str:
     return bruto
 
 
-def formatar_preco(valor: Union[Decimal, float, int]) -> str:
+def formatar_preco(valor: Decimal | float) -> str:
     """``Decimal('1299.9')`` -> ``'R$ 1.299,90'``."""
     numero = _quantizar(Decimal(str(valor)))
     inteiro, _, centavos = f"{numero:.2f}".partition(".")
@@ -235,7 +235,7 @@ class _ParserPreco(HTMLParser):
             self.textos.append(data.strip())
 
 
-def _preco_em_json_ld(obj) -> Optional[Decimal]:
+def _preco_em_json_ld(obj) -> Decimal | None:
     """Procura ``offers.price``/``price``/``lowPrice`` recursivamente."""
     if isinstance(obj, dict):
         # offers primeiro: é onde lojas costumam pôr o preço de venda.
@@ -257,14 +257,14 @@ def _preco_em_json_ld(obj) -> Optional[Decimal]:
     return None
 
 
-def _tentar_parse(valor) -> Optional[Decimal]:
+def _tentar_parse(valor) -> Decimal | None:
     try:
         return parse_valor(valor)
     except (PrecoInvalidoError, TypeError):
         return None
 
 
-def extrair_preco_html(html: Union[str, bytes]) -> Decimal:
+def extrair_preco_html(html: str | bytes) -> Decimal:
     """Extrai o preço de um HTML, nesta ordem de preferência:
 
     1. meta tags de preço (``product:price:amount``, ``og:price:amount``,
@@ -377,16 +377,16 @@ class Leitura:
 class ResultadoVerificacao:
     produto: Produto
     preco_atual: Decimal
-    preco_anterior: Optional[Decimal]
+    preco_anterior: Decimal | None
     coletado_em: str
     alertas: list[str] = field(default_factory=list)
 
 
 def _agora_iso() -> str:
-    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+    return datetime.now(UTC).isoformat(timespec="seconds")
 
 
-def conectar(db: Union[str, Path] = DB_PADRAO) -> sqlite3.Connection:
+def conectar(db: str | Path = DB_PADRAO) -> sqlite3.Connection:
     """Abre (criando se preciso) o SQLite e garante as tabelas."""
     conexao = sqlite3.connect(str(db))
     conexao.row_factory = sqlite3.Row
@@ -420,7 +420,7 @@ def _linha_para_produto(linha: sqlite3.Row) -> Produto:
 
 
 def adicionar_produto(conexao: sqlite3.Connection, nome: str, url: str,
-                      preco_alvo: Union[str, float, Decimal]) -> Produto:
+                      preco_alvo: str | float | Decimal) -> Produto:
     """Cadastra produto; valida nome, URL e alvo (> 0, aceita '1.299,90')."""
     if not nome or not nome.strip():
         raise ErroMonitor("nome do produto não pode ser vazio")
@@ -455,8 +455,8 @@ def listar_produtos(conexao: sqlite3.Connection) -> list[Produto]:
 
 
 def registrar_leitura(conexao: sqlite3.Connection, produto_id: int,
-                      preco: Union[str, float, Decimal],
-                      coletado_em: Optional[str] = None,
+                      preco: str | float | Decimal,
+                      coletado_em: str | None = None,
                       fonte: str = "html-local") -> Leitura:
     obter_produto(conexao, produto_id)  # valida existência
     valor = parse_valor(preco)
@@ -487,7 +487,7 @@ def historico(conexao: sqlite3.Connection, produto_id: int,
 
 
 def ultima_leitura(conexao: sqlite3.Connection,
-                   produto_id: int) -> Optional[Leitura]:
+                   produto_id: int) -> Leitura | None:
     leituras = historico(conexao, produto_id, limite=1)
     return leituras[0] if leituras else None
 
@@ -497,7 +497,7 @@ def ultima_leitura(conexao: sqlite3.Connection,
 # ---------------------------------------------------------------------------
 
 def avaliar_alertas(preco_atual: Decimal, preco_alvo: Decimal,
-                    preco_anterior: Optional[Decimal] = None) -> list[str]:
+                    preco_anterior: Decimal | None = None) -> list[str]:
     """Alertas de queda vs. leitura anterior e de alvo atingido."""
     alertas: list[str] = []
     if preco_anterior is not None and preco_atual < preco_anterior:
@@ -515,7 +515,7 @@ def avaliar_alertas(preco_atual: Decimal, preco_alvo: Decimal,
 
 
 def verificar_produto(conexao: sqlite3.Connection, produto_id: int,
-                      html: Optional[Union[str, bytes]] = None,
+                      html: str | bytes | None = None,
                       buscar: Callable[[str], str] = buscar_html
                       ) -> ResultadoVerificacao:
     """Extrai o preço (do ``html`` dado ou buscando a URL), compara com
@@ -666,7 +666,7 @@ _COMANDOS = {
 }
 
 
-def main(argv: Optional[Iterable[str]] = None) -> int:
+def main(argv: Iterable[str] | None = None) -> int:
     args = _parser().parse_args(list(argv) if argv is not None else None)
     logging.basicConfig(
         level=logging.INFO if getattr(args, "verbose", False)

@@ -41,7 +41,7 @@ class TestParseValor(unittest.TestCase):
         self.assertEqual(mp.parse_valor("1299.90"), Decimal("1299.90"))
         self.assertEqual(mp.parse_valor("1,299.90"), Decimal("1299.90"))
         self.assertEqual(mp.parse_valor(1299.9), Decimal("1299.90"))
-        self.assertEqual(mp.parse_valor(Decimal("10")), Decimal("10.00"))
+        self.assertEqual(mp.parse_valor(Decimal(10)), Decimal("10.00"))
 
     def test_valores_invalidos(self):
         for texto in ("", "abc", "R$", "0,00", "0", "-10,00", None):
@@ -53,7 +53,7 @@ class TestParseValor(unittest.TestCase):
         self.assertEqual(mp.formatar_preco(Decimal("1299.9")),
                          "R$ 1.299,90")
         self.assertEqual(mp.formatar_preco(Decimal("89.9")), "R$ 89,90")
-        self.assertEqual(mp.formatar_preco(Decimal("1299000")),
+        self.assertEqual(mp.formatar_preco(Decimal(1299000)),
                          "R$ 1.299.000,00")
 
 
