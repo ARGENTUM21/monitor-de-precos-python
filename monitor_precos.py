@@ -30,7 +30,7 @@ import sqlite3
 import sys
 from collections.abc import Callable, Iterable
 from dataclasses import dataclass, field
-from datetime import UTC, datetime
+from datetime import datetime, timezone
 from decimal import ROUND_HALF_UP, Decimal, InvalidOperation
 from html.parser import HTMLParser
 from pathlib import Path
@@ -38,6 +38,7 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import urlparse
 from urllib.request import Request, urlopen
 
+UTC = timezone.utc
 logger = logging.getLogger(__name__)
 logger.addHandler(logging.NullHandler())  # quem usa a lib decide o log
 
