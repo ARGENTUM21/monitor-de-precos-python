@@ -1,6 +1,8 @@
 # Monitor de Preços em Python
 
-![Python](https://img.shields.io/badge/python-3.10%2B-blue) ![dependências](https://img.shields.io/badge/depend%C3%AAncias-nenhuma%20(s%C3%B3%20stdlib)-green) [![testes](https://github.com/ARGENTUM21/monitor-de-precos-python/actions/workflows/testes.yml/badge.svg)](https://github.com/ARGENTUM21/monitor-de-precos-python/actions/workflows/testes.yml)
+![Monitor de Preços](docs/capa.svg)
+
+![Python](https://img.shields.io/badge/python-3.10%2B-blue) ![dependências](https://img.shields.io/badge/depend%C3%AAncias-nenhuma%20(s%C3%B3%20stdlib)-green) [![testes](https://github.com/ARGENTUM21/monitor-de-precos-python/actions/workflows/testes.yml/badge.svg)](https://github.com/ARGENTUM21/monitor-de-precos-python/actions/workflows/testes.yml) ![licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-green) ![testes](https://img.shields.io/badge/testes-33%20testes-brightgreen)
 
 Demo de estudo que cadastra produtos com **preço-alvo**, extrai o preço
 de uma página HTML, guarda o **histórico de leituras em SQLite** (com

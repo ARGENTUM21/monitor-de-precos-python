@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="320" viewBox="0 0 1280 320" role="img" aria-label="Monitor de Preços">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b0764"/><stop offset="1" stop-color="#020617"/></linearGradient></defs>
+<rect width="1280" height="320" fill="url(#g)"/>
+<circle cx="1120" cy="40" r="190" fill="#c084fc" opacity="0.16"/><circle cx="1180" cy="300" r="120" fill="#c084fc" opacity="0.10"/>
+<rect x="72" y="64" width="72" height="8" rx="4" fill="#c084fc"/>
+<text x="72" y="145" font-family="Segoe UI, Arial, sans-serif" font-size="58" font-weight="700" fill="#ffffff">Monitor de Preços</text>
+<text x="72" y="198" font-family="Segoe UI, Arial, sans-serif" font-size="29" fill="#cbd5e1">Preço-alvo · histórico SQLite · alerta de queda</text>
+<text x="72" y="258" font-family="Consolas, monospace" font-size="22" fill="#c084fc">Python 3.10+ · 33 testes · CI · MIT</text>
+<text x="1010" y="282" font-family="Consolas, monospace" font-size="20" fill="#94a3b8">ARGENTUM21</text>
+</svg>
